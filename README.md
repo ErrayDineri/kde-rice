@@ -37,7 +37,7 @@ Rules and gotchas for changing it (also read by Claude Code): [CLAUDE.md](CLAUDE
 | `shell/` | oh-my-zsh theme (two-line prompt) and key bindings (Ctrl+Backspace, Shift-selection, Ctrl+Shift+C copy, colored man pages) | `~/.oh-my-zsh/custom/themes/neoglass.zsh-theme`, `~/.oh-my-zsh/custom/neoglass-keys.zsh` |
 | `nano/` | `nanorc` (modern shortcuts, editor layout) + recolored syntax files and their generator | `~/.nanorc` |
 | `bat/` | bat config + NeoGlass theme (`cat` = bat with editor colors) | `~/.config/bat/config`, `~/.config/bat/themes/NeoGlass.tmTheme` |
-| `glow/` | `neoglass.json` Markdown style: `cat README.md` / `*.md` renders with glow, linked images drawn inline (`bin/mdcat`, chafa) (`rcat` = plain cat) | read directly from here by the `cat` function in `shell/neoglass-keys.zsh` |
+| `glow/` | `neoglass.json` Markdown style: `cat README.md` / `*.md` renders with glow, linked images drawn inline, wide tables wrapped instead of cut (`bin/mdcat`, `bin/md-tables.awk`, chafa) (`rcat` = plain cat) | read directly from here by the `cat` function in `shell/neoglass-keys.zsh` |
 | `docs/` | banner, palette, screenshots (and `demo/` files used for them) | — |
 | `snapshots/` | copies of the app-managed configs below + `snapshot.sh` to refresh them | restored by `setup.sh` |
 | `themes/` | `Samurai.colors` (KDE color scheme), `kvantum/Samurai` (Kvantum theme, magenta selections, blue-violet gradient windows) | `~/.local/share/color-schemes/`, `~/.config/Kvantum/Samurai` |

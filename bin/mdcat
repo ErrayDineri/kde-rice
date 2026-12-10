@@ -9,13 +9,17 @@ style="$HOME/projects/kde-rice/glow/neoglass.json"
 cols=${COLUMNS:-$(tput cols 2>/dev/null || echo 100)}
 w=$(( cols < 110 ? cols - 4 : 106 ))
 dir=$(dirname -- "$f")
+prep() { awk -v W="$w" -f "$HOME/projects/kde-rice/bin/md-tables.awk" -- "$f"; }  # wide tables -> lists
 
-# no image at all: one glow call, the fast path
-if ! grep -qE '!\[[^]]*\]\([^)]+\)|<img[^>]+src=' -- "$f"; then
-  exec glow -s "$style" -w "$w" -- "$f"
+md=$(prep)
+# no image and no wide table: one glow call, the fast path
+if [[ $md != *$'\002'* ]] && ! grep -qE '!\[[^]]*\]\([^)]+\)|<img[^>]+src=' <<<"$md"; then
+  printf '%s\n' "$md" | glow -s "$style" -w "$w" -; exit
 fi
 
-fmt=symbols; [[ -n ${KONSOLE_VERSION:-} || $TERM == xterm-kitty ]] && fmt=kitty
+fmt=symbols
+[[ $TERM == xterm-kitty ]] && fmt=kitty
+[[ -n ${KONSOLE_VERSION:-} ]] && fmt=kitty    # Konsole: kitty graphics (its sixel parser swallows the text after an image)
 chunk=""
 flush() { [[ -n ${chunk//[[:space:]]/} ]] && printf '%s' "$chunk" | glow -s "$style" -w "$w" -; chunk=""; }
 show() {  # show <src> <alt>
@@ -27,8 +31,18 @@ show() {  # show <src> <alt>
   path=${path%%[#?]*}
   if [[ -f $path ]]; then
     flush
-    chafa -f "$fmt" --size "$((w))x$(( ${LINES:-40} / 2 ))" --align left --margin-bottom 1 -- "$path" 2>/dev/null \
-      || chunk+="*🖼 ${alt:-$src}*"$'\n'
+    local geo="${w}x$(( ${LINES:-40} / 2 ))" rows
+    # Reserve the image's rows first (scrolling happens on plain newlines), draw it with the
+    # cursor saved, then jump below it. Images never trigger a scroll themselves, so Konsole
+    # can't leave ghosts or stall. Row count = what chafa's own fitting gives for this geometry.
+    rows=$(chafa -f symbols --size "$geo" -- "$path" 2>/dev/null | wc -l)
+    if (( rows > 0 )); then
+      printf '%*s' "$rows" '' | tr ' ' '\n'; printf '\e[%dA\e7' "$rows"
+      chafa -f "$fmt" --size "$geo" --align left -- "$path" 2>/dev/null
+      printf '\e8\e[%dB\r' "$rows"
+    else
+      chunk+="*🖼 ${alt:-$src}*"$'\n'
+    fi
     printf '  \e[38;2;138;147;168m%s\e[0m\n\n' "${alt:-${src##*/}}"
   else
     chunk+="*🖼 ${alt:-$src}* (missing)"$'\n'
@@ -37,7 +51,12 @@ show() {  # show <src> <alt>
 
 re_md='!\[([^]]*)\]\(([^) ]+)[^)]*\)'
 re_html='<img[^>]*src="([^"]+)"[^>]*>'
+raw=0
 while IFS= read -r line || [[ -n $line ]]; do
+  # tables md-tables.awk drew itself: print as-is
+  if [[ $line == $'\002RAW' ]]; then flush; raw=1; continue; fi
+  if [[ $line == $'\002END' ]]; then raw=0; continue; fi
+  if (( raw )); then printf '%s\n' "$line"; continue; fi
   if [[ $line =~ $re_md || $line =~ $re_html ]]; then
     rest=$line
     while [[ $rest =~ $re_md || $rest =~ $re_html ]]; do
@@ -55,5 +74,5 @@ while IFS= read -r line || [[ -n $line ]]; do
   else
     chunk+="$line"$'\n'
   fi
-done < "$f"
+done <<<"$md"
 flush
