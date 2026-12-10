@@ -1,12 +1,14 @@
 # NeoGlass — two-line glass prompt (cyan / violet).
-#   ╭─ user in ~/path on ⎇ branch ✓   took 3.4s
+#   ╭─ [ 🐍 venv 3.12 ] user in ~/path on ⎇ branch ✓   took 3.4s   (pill only inside a Python venv)
 #   ╰─❯
 # One git call per prompt, no external tools.
 
 setopt prompt_subst
 zmodload zsh/datetime 2>/dev/null
 
-typeset -g _ng_cmd_start=0 _ng_took="" _ng_git=""
+typeset -g _ng_cmd_start=0 _ng_took="" _ng_git="" _ng_venv="" _ng_venv_for=""
+# the venv is shown by the prompt's pill instead of activate's plain "(name) " prefix
+export VIRTUAL_ENV_DISABLE_PROMPT=1
 
 _ng_preexec() { _ng_cmd_start=$EPOCHREALTIME }
 
@@ -22,6 +24,21 @@ _ng_precmd() {
       _ng_took="  %F{#6b7688}took%f %F{#ffc85a}$t%f"
     fi
     _ng_cmd_start=0
+  fi
+
+  # Python venv pill: name + version from pyvenv.cfg, re-read only when the venv changes
+  if [[ $VIRTUAL_ENV != $_ng_venv_for ]]; then
+    _ng_venv_for=$VIRTUAL_ENV _ng_venv=""
+    if [[ -n $VIRTUAL_ENV ]]; then
+      local name=${VIRTUAL_ENV_PROMPT:-${VIRTUAL_ENV:t}} ver="" cfg
+      name=${${${name# }%% }#\(}; name=${name%\)*}
+      [[ $name == .venv || $name == venv ]] && name=${VIRTUAL_ENV:h:t}
+      for cfg in ${(f)"$(<$VIRTUAL_ENV/pyvenv.cfg)"}; do
+        [[ $cfg == version*=* ]] && { ver=${${cfg#*= }%.*}; break; }
+      done 2>/dev/null
+      [[ -n $ver ]] && ver=" %F{#8a93a8}$ver%f"
+      _ng_venv="%F{#ff7dd0}[%f 🐍 %F{#e2f0fa}$name%f$ver %F{#ff7dd0}]%f "
+    fi
   fi
 
   # git: branch + dirty count, single fast call
@@ -48,6 +65,6 @@ autoload -Uz add-zsh-hook
 add-zsh-hook preexec _ng_preexec
 add-zsh-hook precmd  _ng_precmd
 
-PROMPT='%F{#00e5ff}╭─%f %F{#a78bfa}%n%f %F{#6b7688}in%f %F{#00e5ff}%~%f${_ng_git}${_ng_took}
+PROMPT='%F{#00e5ff}╭─%f ${_ng_venv}%F{#a78bfa}%n%f %F{#6b7688}in%f %F{#00e5ff}%~%f${_ng_git}${_ng_took}
 %(?.%F{#00e5ff}.%F{#ff5582})╰─❯%f '
 RPROMPT=''
