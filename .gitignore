@@ -19,3 +19,6 @@ docs/demo/.venv/
 # research notes from setting up the rice (describe this machine): local only
 reports/
 research_notes/
+
+# unprocessed captures (show the wallpaper sharply)
+docs/screenshots/raw/

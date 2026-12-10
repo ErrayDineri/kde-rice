@@ -124,3 +124,6 @@ fi
 # which doesn't append ';' to recalled commands. Re-check it after updating zsh-autocomplete.
 fpath=($HOME/projects/kde-rice/shell/zsh-functions $fpath)
 unfunction _autocomplete__history_lines 2>/dev/null; autoload -Uz _autocomplete__history_lines
+
+# Completion / history menus: selected row in NeoGlass magenta instead of a white reverse-video bar
+zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS} 'ma=48;5;162;38;5;231;1'
