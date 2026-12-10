@@ -119,3 +119,8 @@ if (( $+commands[batcat] )); then
     batcat "$@"
   }
 fi
+
+# History menu (Up arrow): load our copy of zsh-autocomplete's history-lines completion first,
+# which doesn't append ';' to recalled commands. Re-check it after updating zsh-autocomplete.
+fpath=($HOME/projects/kde-rice/shell/zsh-functions $fpath)
+unfunction _autocomplete__history_lines 2>/dev/null; autoload -Uz _autocomplete__history_lines

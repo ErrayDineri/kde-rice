@@ -52,6 +52,7 @@ Greys in themes are tinted toward navy (hue ~222–245°) and keep their lightne
   `.pf2` fonts are fixed pixel size; use percentages; the font has no arrow glyphs.
 - **SDDM (Qt6)**: user icon role is `Qt.UserRole+4`. MultiEffect doesn't render in software mode, so the
   avatar PNG is pre-rounded. Preview: `sddm-greeter-qt6 --test-mode --theme <dir>`.
+- **zsh-autocomplete** adds `;` to lines picked from the Up-arrow history menu (for Ctrl+Space multi-select). `shell/zsh-functions/_autocomplete__history_lines` is a copy without it, loaded first via `fpath`; re-diff it against the plugin after updating zsh-autocomplete.
 - **nano**: `set modernbindings` only works on the command line, so `nanorc` uses explicit binds.
 - **glow** takes one file per call. The `cat` function in `shell/neoglass-keys.zsh` loops over files.
 - Testing terminal output without a real terminal: use a Python `pty.fork()` and answer the OSC 10/11
