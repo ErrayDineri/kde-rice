@@ -63,3 +63,14 @@ Greys in themes are tinted toward navy (hue ~222–245°) and keep their lightne
 2. Make the change here (or in place + `snapshots/snapshot.sh` if app-managed).
 3. Test it for real (pty, offscreen render, or ask the user to look), then report what was and wasn't seen.
 4. Update `setup.sh` / `SETUP.md` / `README.md` so a fresh install gets it.
+
+## Git (public repo)
+
+- Commit with this repo's local identity (GitHub noreply address, set in `.git/config`), never the
+  global git identity, which holds the owner's real name and email.
+- Never commit `backups/`, `src/`, the wallpaper or backgrounds made from it (see `.gitignore`).
+- Rules for private apps are stripped by the `private` clean filter (`tools/git-strip-private.sh`).
+  On a fresh clone, re-add it:
+  `git config filter.private.clean "$PWD/tools/git-strip-private.sh"; git config filter.private.smudge cat`.
+- Before every push, grep the staged files for the owner's username, real name, emails and `/home/`
+  (`git grep --cached -ni <term>`). Only upstream theme files may match. Never write those terms into committed files, not even as search patterns.
