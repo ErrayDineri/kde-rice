@@ -3,26 +3,23 @@
 Kubuntu, KDE Plasma 6.6 on **Wayland**. This folder is the single source of truth for the look.
 Read `README.md` (map) and `SETUP.md` (from-zero rebuild) before changing anything.
 
+General rules (gio trash, ask before sudo, no kglobalaccel setters, no pattern kills, performance,
+thoroughness) are in `~/.claude/CLAUDE.md`. These are the rice-specific ones:
+
 ## Non-negotiables
 
-- **Every new personal file lives here**, never loose in `~`, `~/.local` or `~/.config`. When an app
-  needs a fixed path, keep the real file here and symlink to it. Add the link to `setup.sh`.
+- **Every ricing file lives here.** When an app needs a fixed path, keep the real file here, symlink to it,
+  and add the link to `setup.sh`.
 - **App-managed configs** (Konsole, kwinrc, kwinrulesrc, Plasma theme, LnF, icon theme) are rewritten by
   their apps, so they are edited in place. After changing one, run `snapshots/snapshot.sh` and keep
   `setup.sh` and `SETUP.md` in sync. A change that isn't reproducible from this folder isn't done.
-- **Never call kglobalaccel D-Bus setters** (`setShortcut`, `setForeignShortcut`…). It crashed KWin.
-  Shortcuts are changed in System Settings by the user, or through the `~/.local/bin` PATH wrappers.
-- **Never `pkill -f`** with broad patterns: it killed the agent's own shell once. Use exact PIDs.
-- Delete with **`gio trash`**, not `rm`. Back up any third-party file before the first edit to
-  `backups/originals/<name>.before-<change>`.
-- **Ask before any sudo / system change.** Boot and login installs (`boot/install.sh`, `update.sh`)
-  are run by the user, not by Claude. Windows' boot entry and the EFI partition are never touched.
-- **Performance matters.** Prefer compiled tools and static assets over runtime scripts
-  (example: `cat` on Markdown uses glow at ~14 ms, not Python rich at ~80 ms). If the fast option needs an
-  apt package, say so, and the user installs it.
-- **Be thorough without being asked.** When asked to theme one element, sweep every related element
-  (toolbar → menus, tooltips, buttons, inputs, headers, tabs) in the same pass. The user should not
-  have to point at each grey spot.
+- **Shortcuts** go through the `~/.local/bin` PATH wrappers (`bin/`), never kglobalaccel.
+- Back up any third-party file before the first edit to `backups/originals/<name>.before-<change>`.
+- **Boot and login** installs (`boot/install.sh`, `update.sh`) are run by the user. Windows' boot entry and
+  the EFI partition are never touched.
+- Example of the performance rule here: `cat` on Markdown uses glow (~14 ms), not Python rich (~80 ms).
+- Example of the thoroughness rule here: theming one element means sweeping every related one (toolbar →
+  menus, tooltips, buttons, inputs, headers, tabs) in the same pass.
 
 ## Palette (Samurai / NeoGlass)
 
