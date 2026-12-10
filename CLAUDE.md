@@ -69,8 +69,9 @@ Greys in themes are tinted toward navy (hue ~222–245°) and keep their lightne
 - Commit with this repo's local identity (GitHub noreply address, set in `.git/config`), never the
   global git identity, which holds the owner's real name and email.
 - Never commit `backups/`, `src/`, the wallpaper or backgrounds made from it (see `.gitignore`).
-- Rules for private apps are stripped by the `private` clean filter (`tools/git-strip-private.sh`).
-  On a fresh clone, re-add it:
-  `git config filter.private.clean "$PWD/tools/git-strip-private.sh"; git config filter.private.smudge cat`.
+- Rules for private apps are stripped by the `private` clean filter, a local script in `.git/strip-private.sh`
+  (never committed: it has to name what it hides).
+  On a fresh clone, recreate it from your own notes and re-add it:
+  `git config filter.private.clean "$PWD/.git/strip-private.sh"; git config filter.private.smudge cat`.
 - Before every push, grep the staged files for the owner's username, real name, emails and `/home/`
   (`git grep --cached -ni <term>`). Only upstream theme files may match. Never write those terms into committed files, not even as search patterns.
