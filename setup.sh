@@ -26,7 +26,7 @@ restore() {  # restore <snapshot> <live path>: real copy, the app rewrites it
 
 step "Missing packages"
 need=()
-for p in zsh bat glow nano qt6-style-kvantum papirus-icon-theme git; do
+for p in zsh bat glow chafa nano qt6-style-kvantum papirus-icon-theme git; do
   dpkg -s "$p" &>/dev/null || need+=("$p")
 done
 if ((${#need[@]})); then echo "  install first: sudo apt install ${need[*]}"; else echo "  all present"; fi

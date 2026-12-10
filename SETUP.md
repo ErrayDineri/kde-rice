@@ -20,7 +20,7 @@ run `python3 boot/build_grub_theme.py` (it regenerates the GRUB/SDDM backgrounds
 ## 1. Packages (sudo)
 
 ```bash
-sudo apt install zsh git bat glow nano qt6-style-kvantum papirus-icon-theme \
+sudo apt install zsh git bat glow chafa nano qt6-style-kvantum papirus-icon-theme \
      cmake g++ extra-cmake-modules kwin-dev gettext python3-pil
 chsh -s /usr/bin/zsh
 ```

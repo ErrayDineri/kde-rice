@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# mdcat FILE: render Markdown with glow (NeoGlass style) and show linked images inline.
+# Used by `cat` for *.md / README. Text between images goes to glow in chunks; each local image
+# ( ![alt](path)  or  <img src="path"> ) is drawn in place with chafa (real pixels in Konsole,
+# Unicode blocks elsewhere). Remote images are not fetched (no network on cat); their alt text shows.
+set -u
+f=$1
+style="$HOME/projects/kde-rice/glow/neoglass.json"
+cols=${COLUMNS:-$(tput cols 2>/dev/null || echo 100)}
+w=$(( cols < 110 ? cols - 4 : 106 ))
+dir=$(dirname -- "$f")
+
+# no image at all: one glow call, the fast path
+if ! grep -qE '!\[[^]]*\]\([^)]+\)|<img[^>]+src=' -- "$f"; then
+  exec glow -s "$style" -w "$w" -- "$f"
+fi
+
+fmt=symbols; [[ -n ${KONSOLE_VERSION:-} || $TERM == xterm-kitty ]] && fmt=kitty
+chunk=""
+flush() { [[ -n ${chunk//[[:space:]]/} ]] && printf '%s' "$chunk" | glow -s "$style" -w "$w" -; chunk=""; }
+show() {  # show <src> <alt>
+  local src=$1 alt=$2 path
+  case $src in
+    http://*|https://*|data:*) chunk+="*🖼 ${alt:-image}* ($src)"$'\n'; return ;;
+    /*) path=$src ;; *) path=$dir/$src ;;
+  esac
+  path=${path%%[#?]*}
+  if [[ -f $path ]]; then
+    flush
+    chafa -f "$fmt" --size "$((w))x$(( ${LINES:-40} / 2 ))" --align left --margin-bottom 1 -- "$path" 2>/dev/null \
+      || chunk+="*🖼 ${alt:-$src}*"$'\n'
+    printf '  \e[38;2;138;147;168m%s\e[0m\n\n' "${alt:-${src##*/}}"
+  else
+    chunk+="*🖼 ${alt:-$src}* (missing)"$'\n'
+  fi
+}
+
+re_md='!\[([^]]*)\]\(([^) ]+)[^)]*\)'
+re_html='<img[^>]*src="([^"]+)"[^>]*>'
+while IFS= read -r line || [[ -n $line ]]; do
+  if [[ $line =~ $re_md || $line =~ $re_html ]]; then
+    rest=$line
+    while [[ $rest =~ $re_md || $rest =~ $re_html ]]; do
+      m=${BASH_REMATCH[0]}
+      if [[ $m == '!['* ]]; then alt=${BASH_REMATCH[1]} src=${BASH_REMATCH[2]}
+      else src=${BASH_REMATCH[1]}; [[ $m =~ alt=\"([^\"]*)\" ]] && alt=${BASH_REMATCH[1]} || alt=""; fi
+      pre=${rest%%"$m"*}
+      pre=$(sed -E 's/<[^>]+>//g' <<<"$pre")          # drop wrapping <p> tags
+      [[ -n ${pre//[[:space:]]/} ]] && chunk+="$pre"$'\n'
+      show "$src" "$alt"
+      rest=${rest#*"$m"}
+    done
+    rest=$(sed -E 's/<[^>]+>//g' <<<"$rest")
+    [[ -n ${rest//[[:space:]]/} ]] && chunk+="$rest"$'\n'
+  else
+    chunk+="$line"$'\n'
+  fi
+done < "$f"
+flush

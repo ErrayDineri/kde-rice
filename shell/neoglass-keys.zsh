@@ -93,7 +93,8 @@ if (( $+commands[batcat] )); then
   export MANPAGER="sh -c 'col -bx | batcat -l man -p --paging=always'"
 fi
 
-# cat: Markdown / README files are rendered by glow (NeoGlass style, ~15 ms);
+# cat: Markdown / README files are rendered by bin/mdcat: glow (NeoGlass style, ~15 ms)
+# plus linked local images drawn inline with chafa;
 # everything else goes to bat. Piped output (cat x.md | grep) stays raw text.
 # Use rcat for the real /usr/bin/cat.
 if (( $+commands[batcat] )); then
@@ -106,11 +107,11 @@ if (( $+commands[batcat] )); then
         [[ -f $f && ( ${f:l} == *.md || ${f:l} == *.markdown || ${${f:t}:l} == readme* ) ]] || { all_md=0; break; }
       done
       if (( all_md )); then
-        local w=$(( COLUMNS < 110 ? COLUMNS - 4 : 106 ))
-        if (( $# == 1 )); then glow -s "$_NG_GLOW_STYLE" -w $w "$1"; return; fi
-        for f in "$@"; do     # glow takes one file at a time: header per file, like bat
+        local r=$HOME/projects/kde-rice/bin/mdcat
+        if (( $# == 1 )); then COLUMNS=$COLUMNS LINES=$LINES $r "$1"; return; fi
+        for f in "$@"; do     # header per file, like bat
           print -P "%F{#3d4a66}───%f %B${f:t}%b %F{#3d4a66}───%f"
-          glow -s "$_NG_GLOW_STYLE" -w $w "$f"
+          COLUMNS=$COLUMNS LINES=$LINES $r "$f"
         done
         return
       fi
