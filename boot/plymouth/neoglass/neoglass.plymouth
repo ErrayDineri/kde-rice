@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=NeoGlass
+Description=Graphite glass splash with a cyan/violet orbit
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/neoglass
+ScriptFile=/usr/share/plymouth/themes/neoglass/neoglass.script

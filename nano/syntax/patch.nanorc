@@ -1,0 +1,29 @@
+## Syntax highlighting for patch and diff files.
+
+## Original author:  Mike Frysinger
+## License:  GPL version 3 or newer
+
+syntax patch "\.(patch|diff|debdiff|rej)$"
+magic "diff output"
+# There is no official support for comments in patch files.
+comment ""
+
+# Added lines.
+color #4ea "^\+.*"
+# Show trailing whitespace only on added lines.
+color ,#253 "[[:space:]]+$"
+# Context lines.
+color #cbf "^ .*"
+# Deleted lines.
+color #f58 "^-.*"
+
+# Header lines.
+color #a8f "^(Index:|diff)[[:blank:]].*"
+# File names and dates.
+color #f58 "^---.*"
+color #4ea "^\+\+\+.*"
+# Line numbers.
+color #fc6 "^@@.*"
+
+# Statistics.
+color #0ef start="^---$" end="^$"

@@ -1,0 +1,17 @@
+## Syntax highlighting for emails.
+
+syntax email "\.eml$"
+
+# Quoted lines.
+color #4ea "^>.*"
+color #0ef "^> ?>.*"
+color #fc6 "^> ?> ?>.*"
+
+# Email addresses.
+color #a8f "<[^@]+@[^@]+>"
+
+# URLs.
+color #cbf "(https?|ftp)://\S+\.\S+[^[:space:].)]"
+
+# Signatures, even quoted ones.
+color #fc6 start="^>* ?-- $" end="^>* ?$"

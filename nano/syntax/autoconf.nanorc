@@ -1,0 +1,35 @@
+## Syntax highlighting for Autoconf.
+
+## Original author:  Benno Schulenberg
+## License:  GPL version 3 or newer
+
+syntax autoconf "\.(ac|m4)$"
+comment "#"
+
+# Keywords:
+color #a8f "\<(if|test|then|elif|else|fi|case|esac|ifelse|for|in|do|done)\>"
+color #fc6 "=|!=|&&|\|\|"
+
+# Macros:
+color #0ef "\<[[:upper:][:digit:]_]+\>"
+
+# Version numbers:
+color #f58 "\<[-_.0-9]+\>"
+
+# Strings:
+color #4ea ""[^"]*"|'[^']*'"
+
+# Backticks:
+color #4ea "`[^`]*`"
+
+# Error lines:
+color #f58 "^[[:blank:]]*\*\*\*.*"
+
+# Brackets:
+color #a8f "\[|\]|\(|\)"
+
+# Comments:
+color #cbf "^[[:blank:]]*#.*|\<dnl.*"
+
+# Trailing whitespace:
+color ,#253 "[[:space:]]+$"

@@ -1,0 +1,40 @@
+## Syntax highlighting for Ruby.
+
+## Original author:  John M. Gabriele
+
+syntax ruby "\.rb$"
+header "^#!.*ruby"
+magic "Ruby script"
+comment "#"
+
+linter ruby -w -c
+
+# Constants.
+color #cbf "\<[[:upper:]]+[[:alnum:]_]*|(\$|@|@@)[[:alnum:]_]+"
+# Reserved words.
+color #a8f "\<(BEGIN|END|alias|and|begin|break|case|class|def|defined\?|do|else|elsif|end|ensure|false|for|if|in|module)\>"
+color #a8f "\<(next|nil|not|or|redo|rescue|retry|return|self|super|then|true|undef|unless|until|when|while|yield)\>"
+# Ruby "symbols".
+color #a8f "([ 	]|^):[[:alnum:]_]+\>"
+# Some unique things we want to stand out.
+color #a8f "\<(__FILE__|__LINE__)\>"
+
+# Regular expressions.
+color #a8f "(/([^/]|\\/)*/|%r\{([^}]|\\\})*\})[iomx]*"
+# Shell command expansion is in `backticks` or like %x{this}.
+color #4ea "`[^`]*`|%x\{[^}]*\}"
+
+# Strings, double-quoted.
+color #4ea ""([^"]|\\")*"|%[QW]?(\{[^}]*\}|\([^)]*\)|<[^>]*>|\[[^]]*\]|\$[^$]*\$|\^[^^]*\^|![^!]*!)"
+# Expression substitution for inside double-quoted strings, "like #{this}".
+color #4ea "#\{[^}]*\}"
+# Strings, single-quoted.
+color #4ea "'([^']|\\')*'|%[qw](\{[^}]*\}|\([^)]*\)|<[^>]*>|\[[^]]*\]|\$[^$]*\$|\^[^^]*\^|![^!]*!)"
+
+# Comments.
+color #0ef "#([^{#].*|$)"
+color #0ef "##([^{].*|$)"
+color #0ef start="^=begin\>" end="^=end\>"
+
+# Some common markers.
+color #0ef "XXX|TODO|FIXME|\?\?\?"

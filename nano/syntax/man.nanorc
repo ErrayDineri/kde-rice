@@ -1,0 +1,30 @@
+## Syntax highlighting for man pages.
+
+## Original author:  Mike Frysinger
+## License:  GPL version 3 or newer
+
+syntax man "\.[1-9]x?$"
+magic "troff or preprocessor input"
+comment ".\""
+
+# Section headers, title line, and paragraphs.
+color #4ea "^\.(SH|SS|TH) .*"
+color #4ea "^\.((SH|SS|TH) |[HIT]P|TQ|LP$|P?P$)"
+# Type faces, and synopses.
+color #f58 "^\.(B[IR]?|I[BR]?|RB|RI|SB|SM|SY|OP) .*"
+color #cbf "^\.((B[IR]?|I[BR]?|RB|RI|SB|SM|SY|OP) |YS$)"
+# Inline type faces.
+color #f8d "\\f[BIPR]"
+# Some escapes:
+color #f8d "\\([%&:e~]|\(e[mn])"
+# Hyphenation control.
+color #fc6 "^\.(hc|hla|hlm|hw|hy)"
+# Relative margins, hyperlinks, and various other stuff.
+color #fc6 "^\.(RS|RE|UR|UE|MT|ME|EX|EE|PD|DT)"
+color #fc6 "^\.(ad|bp|br|ce|de|ds|el|ie|if|fi|ft|ig|in|na|ne|nf|nh|ps|so|sp|ti|tr)"
+
+# Comments.
+color #0ef "(^\.)?\\".*"
+
+# Trailing whitespace.
+color ,#253 "[[:space:]]+$"

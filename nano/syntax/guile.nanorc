@@ -1,0 +1,25 @@
+## Syntax highlighting for Guile Scheme.
+
+## Original author:  Mark Oteiza
+
+syntax guile "\.scm$"
+header "^#!.*guile"
+comment ";"
+
+# Basic scheme functions
+color #a8f "\<(do|if|lambda|let(rec)?|map|unless|when)\>"
+# Defining things
+color #0ef "\<define(-macro|-module|-public|-syntax)?\>"
+# Quoted symbols
+color #a8f "'\<(\w|-)+\>"
+# Chars
+color #a8f "#\\(.|\w+)"
+# Booleans
+color #f58 "(#t|#f)\>"
+# Keywords
+color #cbf "#?:(\w|[?-])+"
+# Strings
+color #fc6 start="^[[:blank:]]+"" end="[^\]""
+color #4ea ""([^"\]|\\.)*""
+# Comments
+color italic,#678 "(^|[[:blank:]]);.*"

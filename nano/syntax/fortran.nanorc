@@ -1,0 +1,42 @@
+## Syntax highlighting for Fortran 90/95.
+
+## Original author:  Pascal Gentil
+
+syntax fortran "\.(f|for|f90|f95)$"
+comment "!"
+
+color #fc6 "\<[0-9]+\>"
+
+icolor #a8f "\<(action|advance|all|allocatable|allocated|any|apostrophe)\>"
+icolor #a8f "\<(append|asis|assign|assignment|associated|character|common)\>"
+icolor #a8f "\<(complex|data|default|delim|dimension|double precision)\>"
+icolor #a8f "\<(elemental|epsilon|external|file|fmt|form|format|huge)\>"
+icolor #a8f "\<(implicit|include|index|inquire|integer|intent|interface)\>"
+icolor #a8f "\<(intrinsic|iostat|kind|logical|module|none|null|only)\>"
+icolor #a8f "\<(operator|optional|pack|parameter|pointer|position|private)\>"
+icolor #a8f "\<(program|public|real|recl|recursive|selected_int_kind)\>"
+icolor #a8f "\<(selected_real_kind|subroutine|status)\>"
+
+icolor #a8f "\<(abs|achar|adjustl|adjustr|allocate|bit_size|call|char)\>"
+icolor #a8f "\<(close|contains|count|cpu_time|cshift|date_and_time)\>"
+icolor #a8f "\<(deallocate|digits|dot_product|eor|eoshift|function|iachar)\>"
+icolor #a8f "\<(iand|ibclr|ibits|ibset|ichar|ieor|iolength|ior|ishft|ishftc)\>"
+icolor #a8f "\<(lbound|len|len_trim|matmul|maxexponent|maxloc|maxval|merge)\>"
+icolor #a8f "\<(minexponent|minloc|minval|mvbits|namelist|nearest|nullify)\>"
+icolor #a8f "\<(open|pad|present|print|product|pure|quote|radix)\>"
+icolor #a8f "\<(random_number|random_seed|range|read|readwrite|replace)\>"
+icolor #a8f "\<(reshape|rewind|save|scan|sequence|shape|sign|size|spacing)\>"
+icolor #a8f "\<(spread|sum|system_clock|target|transfer|transpose|trim)\>"
+icolor #a8f "\<(ubound|unpack|verify|write|tiny|type|use|yes)\>"
+
+icolor #a8f "\<(.and.|case|do|else|else?if|else?where|end|end?do|end?if)\>"
+icolor #a8f "\<(end?select|.eqv.|forall|if|lge|lgt|lle|llt|.neqv.|.not.)\>"
+icolor #a8f "\<(.or.|repeat|select case|then|where|while)\>"
+
+icolor #a8f "\<(continue|cycle|exit|go?to|result|return)\>"
+
+# Strings.
+color #4ea ""([^"\]|\\.)*""
+
+# Comments.
+color #cbf "!.*"

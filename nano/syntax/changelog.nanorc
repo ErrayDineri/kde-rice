@@ -1,0 +1,31 @@
+## Syntax highlighting for Changelogs.
+
+## Original author:  Benno Schulenberg
+## License:  GPL version 3 or newer
+
+syntax changelog "Change[Ll]og[^/]*$"
+
+# Author lines.
+color #4ea "^(19|20).*"
+# Dates.
+color #f58 "^(19|20)[[:digit:]-]{8}"
+# Email addresses.
+color #fc6 "<[^>]*@[^>]*>"
+
+# Command-line options.
+color #0ef "[[:blank:]]-[[:alpha:]$]|--[[:lower:]8-]+"
+# Bug and patch numbers.
+color #0ef "(BZ|bug|patch) #[[:digit:]]+|PR [[:alnum:]]+/[[:digit:]]+"
+# Probable constants, for variety.
+color #f58 "\<[[:upper:]_][[:upper:][:digit:]_]+\>"
+# Key sequences.
+color #cbf "\^[[:upper:]\^_]|\<M-.|\<F1?[[:digit:]]|(\^|M-)Space"
+
+# Changed files.
+color #a8f start="^(	| {8})\* " end="(:( |$)|^$)"
+
+# Release markers.
+color #cbf "^(GNU )?nano[- ][[:digit:]]\.[[:digit:]]\.[^ ]+"
+
+# Trailing whitespace.
+color ,#253 "[[:space:]]+$"

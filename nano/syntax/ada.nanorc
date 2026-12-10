@@ -1,0 +1,39 @@
+## Syntax highlighting for Ada.
+
+## Original author:  Andreas K. Foerster
+## License:  GPL version 3 or newer
+
+## Language reference: http://www.ada-auth.org/standards/12rm/html/RM-TTL.html
+
+syntax ada "\.ad[abcs]$"
+comment "--"
+
+# This linter command leaves an ALI file in the working directory.
+linter gcc -c -gnatc
+
+# Reserved Words (RM 2.9)
+icolor #a8f "\<(abort|abs|abstract|accept|access|aliased|all|and|array|at)\>"
+icolor #a8f "\<(begin|body|case|constant|declare|delay|delta|do)\>"
+icolor #a8f "\<(else|elsif|end|entry|exception|exit|for|function|generic|goto)\>"
+icolor #a8f "\<(if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding)\>"
+icolor #a8f "\<(package|pragma|private|procedure|protected|raise|range|record|rem|renames)\>"
+icolor #a8f "\<(requeue|return|reverse|select|separate|some|subtype|synchronized)\>"
+icolor #a8f "\<(tagged|task|terminate|then|type|until|use|when|while|with|xor)\>"
+
+# Separators / Operators
+color #a8f "'|&|\*|\+|\-|\.|\,|\/|:|;|\(|\)|<|>|\||="
+
+# Attributes
+color #0ef "'[[:alnum:]]+"
+
+# Numbers (RM 2.4)
+color #fc6 "\<[0-9][0-9A-Fa-f_#.+-]*"
+
+# Characters / Strings
+color #4ea "'.'|"[^"]*""
+
+# Comments
+color italic,#678 "--.*"
+
+# Trailing whitespace
+color ,#326 "[[:space:]]+$"

@@ -1,0 +1,35 @@
+## Syntax highlighting for Emacs Lisp.
+
+## Original author:  Mark Oteiza
+
+syntax elisp "\.el$"
+magic "Lisp/Scheme program"
+comment ";"
+
+# Basic functions/macros
+color #a8f "\<(if|when|unless|cond|and|or|lambda|let|progn|while|dolist|dotimes)\>"
+color #0ef "\<save-((window-)?excursion|restriction)\>"
+color #0ef "\<eval-(and|when)-compile\>"
+# Defining functions
+color #0ef "\<def(un|macro|subst|generic|alias)\>"
+color #0ef "\<cl-def(un|macro|subst|generic|struct|type)\>"
+color #0ef "\<define-(derived|minor|generic)-mode\>"
+# Defining variables
+color #0ef "\<def(class|const|var(-local|alias)?)\>"
+# Customization functions
+color #0ef "\<def(custom|face|group|theme)\>"
+# Setting values
+color #a8f "\<(setq(-default|-local)?|setf|push|pop|declare(-function)?)\>"
+# Feature functions
+color #a8f "\<(require|provide)\>"
+# Quoted symbols
+color #a8f "#?'\<(\w|-)+\>"
+# Booleans
+color #a8f "\<(t|nil)\>"
+# Keywords
+color #cbf ":(\w|[?-])+"
+# Strings
+color #fc6 start="^[[:blank:]]+"" end="[^\]""
+color #4ea ""([^"\]|\\.)*""
+# Comments
+color italic,#678 "(^|[[:blank:]]);.*"

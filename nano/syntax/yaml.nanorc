@@ -1,0 +1,47 @@
+## Syntax highlighting for YAML files.
+
+## Original author:  Benno Schulenberg
+## License:  GPL version 3 or newer
+
+syntax yaml "\.ya?ml$"
+header "^%YAML |^---( |$)"
+
+tabgives "  "
+comment "#"
+
+# Keys:
+color #4ea "(\w|::|[/.-])+:( |$)"
+color #4ea "\[(\w|::|[/., -])+\]:( |$)"
+
+# Values (booleans, numbers, octal/hex):
+color #a8f "[:,] +(Y(es)?|No?|y(es)?|no?|[Tt]rue|[Ff]alse|[Oo](n|ff))( *[]}]|, | +#|$)"
+color #fc6 "[:,] +[+-]?[0-9]+(\.([0-9]+)?)?( *[]}]|, | +#|$)"
+color #fc6 " 0(o[0-7]+|x[[:xdigit:]]+)( *[]}]|, | +#|$)"
+color normal "[:,]( |$)"
+# Values (dates, strings):
+color #fc6 " [12][0-9]{3}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])"
+color #4ea "("([^"]|\\")+"|'[^']+')"
+
+# Anchors and aliases:
+color #f8d " [&*](\w|-)+( |$)"
+
+# Symbols:
+color bold,#fc6 "^(%YAML +[1-9]\.[0-9]$|%TAG |(---|\.\.\.)( |$))"
+color bold,#0ef " [|>]([1-9]?[+-]|[+-][1-9]?)?$"
+color bold,#fc6 "^ *(\?|([?:] +)?-) "
+color #fc6 "[]{}[]"
+color normal "^ *: "
+
+# Tags:
+color #4ea " !!(binary|bool|float|int|map|null|omap|seq|set|str)( |,|$)"
+color #4ea " ![^! 	][^ 	]*( |$)"
+
+# Escaped characters:
+color #f8d "\\([0abefnrtv"/ \_NLP]|$)"
+color #f8d "\\(x[[:xdigit:]]{2}|u[[:xdigit:]]{4}|U[[:xdigit:]]{8})"
+
+# Mistakes (control codes, trailing space):
+color ,#522 "[[:cntrl:]]| +$"
+
+# Comments:
+color italic,#678 "(^| )#.*"

@@ -1,0 +1,46 @@
+## Syntax highlighting for C and C++ files.
+
+syntax c "\.([ch](pp|xx)?|C|cc|c\+\+|cu|H|hh|ii?)$"
+header "-\*-.*\<C(\+\+)?((;|[[:blank:]]).*)?-\*-"
+magic "^(C|C\+\+) (source|program)"
+comment "//"
+
+# Constants.
+color #f58 "\<[[:upper:]_][[:upper:][:digit:]_]*\>"
+# Labels.
+color #a8f "^[[:blank:]]*[[:alpha:]_][[:alnum:]_]*:[[:blank:]]*$"
+color normal ":[[:blank:]]*$"
+
+# Types and related keywords.
+color #a8f "\<(auto|bool|char|const|double|enum|extern|float|inline|int|long|restrict|short|signed|sizeof|static|struct|typedef|union|unsigned|void)\>"
+color #a8f "\<([[:lower:]][[:lower:]_]*|(u_?)?int(8|16|32|64))_t\>"
+color #a8f "\<(_(Alignas|Alignof|Atomic|Bool|Complex|Generic|Imaginary|Noreturn|Static_assert|Thread_local))\>"
+color #a8f "\<(class|explicit|friend|mutable|namespace|override|private|protected|public|register|template|this|typename|using|virtual|volatile)\>"
+
+# Flow control.
+color #a8f "\<(if|else|for|while|do|switch|case|default)\>"
+color #a8f "\<(try|throw|catch|operator|new|delete)\>"
+color #a8f "\<(break|continue|goto|return)\>"
+
+# Single-quoted stuff (characters, backslash escapes, hex and octal byte codes).
+color #4ea "'([^'\]|\\(["'\abfnrtv]|x[[:xdigit:]]{1,2}|[0-3]?[0-7]{1,2}))'"
+
+# GCC builtins.
+color #0ef "__attribute__[[:blank:]]*\(\([^)]*\)\)|__(aligned|asm|builtin|hidden|inline|packed|restrict|section|typeof|weak)__"
+
+# Strings and names of included files.
+color #4ea ""([^"]|\\")*"|#[[:blank:]]*include[[:blank:]]*<[^>]+>"
+
+# Preprocessor directives.
+color #0ef start="^[[:blank:]]*#[[:blank:]]*(if(n?def)?|elif|warning|error|pragma)\>" end="(\`|[^\])$"
+color #0ef "^[[:blank:]]*#[[:blank:]]*((define|else|endif|include(_next)?|line|undef)\>|$)"
+
+# Comments.
+color italic,#678 "//[^"]*$|(^|[[:blank:]])//.*"
+color italic,#678 start="/\*" end="\*/"
+
+# Reminders.
+color #a8f,#542 "\<(FIXME|TODO|XXX)\>"
+
+# Trailing whitespace.
+color ,#253 "[[:space:]]+$"

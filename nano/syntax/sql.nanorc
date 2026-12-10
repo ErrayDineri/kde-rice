@@ -1,0 +1,53 @@
+## Syntax highlighting for (Postgres) SQL scripts.
+
+## Original author:  Devrim Gündüz
+
+syntax sql "\.sql$"
+comment "-- "
+
+# Types.
+icolor #a8f "\<(integer|int[248]|(big|small)?(int|serial)|decimal|numeric|real|double precision)\>"
+icolor #a8f "\<(bit( varying)?|boolean|bytea|enum|money|tsquery|tsvector|uuid|xml)\>"
+icolor #a8f "\<(char|varchar|character( varying)?|text|cidr|inet|macaddr8?)\>"
+icolor #a8f "\<(date|interval|time(stamp)?( with(out)? time zone)?)\>"
+icolor #a8f "\<(box|circle|line|lseg|path|point|polygon)\>"
+icolor #a8f "\<(date|int[48]|num|ts|tstz)range\>"
+
+# SQL keywords.
+icolor #a8f "\<(ABORT|AGGREGATE|ALL|ALTER|ANALYZE|AND|ANY|AS|BEGIN|BETWEEN|CAST|CHECKPOINT)\>"
+icolor #a8f "\<(CLOSE|CLUSTER|COLLATION|COMMENT|COMMIT|CONSTRAINTS?|CONVERSION|COPY|CREATE)\>"
+icolor #a8f "\<(DATABASE|DEALLOCATE|DECLARE|DEFAULT|DELETE|DISCARD|DISTINCT|DO|DOMAIN|DROP)\>"
+icolor #a8f "\<(END|EXCEPT|EXECUTE|EXISTS|EXPLAIN|EXTENSION|FALSE|FETCH|FOREIGN (DATA WRAPPER|SCHEMA|TABLE))\>"
+icolor #a8f "\<(FROM|FUNCTION|GRANT|GROUP( BY)?|HAVING|IN|INDEX|INSERT|INTERSECT|INTO|IS)\>"
+icolor #a8f "\<(NATURAL )?(INNER |OUTER |CROSS |(LEFT|RIGHT|FULL)( OUTER)? )?JOIN\>"
+icolor #a8f "\<((PRIMARY|FOREIGN) KEY|LANGUAGE|LOAD|LIKE|LOCK|MOVE|NOT|NOTIFY|NULL)\>"
+icolor #a8f "\<(ON|ONLY|OPERATOR( CLASS| FAMILY)?|OR|ORDER BY|PREPARED?|PRIVILEGES|PROCEDURE)\>"
+icolor #a8f "\<(REFERENCES|RELEASE|REPLACE|RESET|RETURN(S|ING)|REVOKE|ROLE|ROLLBACK|RULE|SAVEPOINT|SCHEMA)\>"
+icolor #a8f "\<(SELECT|SEQUENCE|SERVER|SESSION AUTHORIZATION|SET|SHOW|SIMILAR|START|SYSTEM)\>"
+icolor #a8f "\<(TABLE(SPACE)?|TEXT SEARCH (CONFIGURATION|DICTIONARY|PARSER|TEMPLATE))\>"
+icolor #a8f "\<(TO|TRANSACTION|(EVENT )?TRIGGER|TRUE|TRUNCATE|TYPE|UNION|UNIQUE|UPDATE|USER( MAPPING)?|USING)\>"
+icolor #a8f "\<(VACUUM|VALUES|((REFRESH )?MATERIALIZED )?VIEW|WHERE|WITH)\>"
+
+# Flow control.
+icolor #a8f "\<(CASE|WHEN|IF|THEN|ELSE|ELSE?IF|LOOP|CONTINUE|EXIT)\>"
+icolor #a8f "\<(FOR|FOREACH|IN|WHILE|END (CASE|IF|LOOP))\>"
+icolor #a8f "\<(RAISE|EXCEPTION|NOTICE|RETURN)\>"
+
+# Quoted identifiers.
+color normal ""[[:alpha:]_][[:alnum:]_$]*""
+
+# Strings.
+color #4ea "'([^']|\\')*'"
+
+# Trailing whitespace.
+color ,#253 "[[:space:]]+$"
+
+# Comments.
+color italic,#c44 "(--|//).*"
+color italic,#678 start="/\*" end="\*/"
+
+# PostgreSQL default schemas.
+color #a8f "\<(pg_catalog|public)\>"
+
+# PostgreSQL PLs.
+color #a8f "\<(SQL|pl(java|perlu?|pgsql|py|pythonu?|r|ruby|scheme|sh|tcl))\>"

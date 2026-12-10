@@ -1,0 +1,18 @@
+## Syntax highlighting for POV-Ray files.
+
+## Original author:  Donnie Berkholz
+
+syntax pov "\.(pov|POV|povray|POVRAY)$"
+comment "//"
+
+color #0ef "^[[:space:]]*#[[:space:]]*(declare)"
+color #a8f "\<(sphere|cylinder|translate|matrix|rotate|scale)\>"
+color #a8f "\<(orthographic|location|up|right|direction|clipped_by)\>"
+color #a8f "\<(fog_type|fog_offset|fog_alt|rgb|distance|transform)\>"
+color #a8f "\<(background|camera|fog|light_source|object|texture)\>"
+color #4ea "\{|\}|\(|\)|\;|\]|\[|`|\\|\$|<|>|!|=|&|\|"
+color #a8f "\<(union|group|subgroup)\>"
+
+# Comments.
+color italic,#678 "//.*"
+color italic,#678 start="/\*" end="\*/"

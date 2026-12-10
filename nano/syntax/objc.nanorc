@@ -1,0 +1,41 @@
+## Syntax highlighting for C/C++/Obj-C files.
+
+## Original author:  Dave Geering
+
+syntax m "\.m$"
+magic "Objective-C source"
+comment "//"
+
+# Stuffs.
+color #fff "\<[[:upper:]_][[:upper:][:digit:]_]+\>"
+color #a8f "\<(float|double|BOOL|bool|char|int|short|long|id|sizeof|enum|void|static|const|struct|union|typedef|extern|(un)?signed|inline)\>"
+color #4ea "\<[[:alpha:]_][[:alnum:]_]*_t\>"
+color #a8f "\<(class|namespace|template|public|protected|private|typename|this|friend|virtual|using|mutable|volatile|register|explicit)\>"
+color #a8f "\<(for|if|while|do|else|case|default|switch)\>"
+color #a8f "\<(try|throw|catch|operator|new|delete)\>"
+color #a8f "\<(goto|continue|break|return)\>"
+color #f8d "@(encode|end|implementation|interface)|selector)\>"
+
+# GCC builtins.
+color #0ef "__attribute__[[:blank:]]*\(\([^)]*\)\)|__(aligned|asm|builtin|hidden|inline|packed|restrict|section|typeof|weak)__"
+
+# Selector/method.
+color #a8f "(^|[[:blank:]])\[.*[[:blank:]].*\]"
+color #eef ":[[:alnum:]]*"
+color #a8f "[[:alnum:]]*:"
+color #eef "\[[^][:blank:]]*\]"
+
+# Strings.
+color #4ea "'([^'\]|\\(["'\abfnrtv]|x[[:xdigit:]]{1,2}|[0-3]?[0-7]{1,2}))'"
+color #4ea "<[^= 	]*>|"([^"\]|\\.)*""
+color #f8d "@"([^"\]|\\.)*""
+
+# Preprocessor commands.
+color #cbf "^[[:blank:]]*#[[:blank:]]*(define|include|import|(un|ifn?)def|endif|el(if|se)|if|warning|error)"
+
+# Comments.
+color italic,#678 "//.*"
+color italic,#678 start="/\*" end="\*/"
+
+# Trailing whitespace.
+color ,#253 "[[:space:]]+$"

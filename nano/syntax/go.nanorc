@@ -1,0 +1,48 @@
+## Syntax highlighting for Go.
+
+## Original author:  Robert Clausecker
+## License:  CC0 (public domain)
+
+syntax go "\.go$"
+comment "//"
+
+formatter gofmt -w
+
+# Types.
+color #a8f "\<(bool|u?int(8|16|32|64)?|float(32|64)|complex(64|128)|byte|rune|uintptr|string|error)\>"
+color #a8f "\<(chan|const|func|interface|map|struct|type|var)\>"
+color #4ea "<-[[:blank:]]*chan\>|\<chan[[:blank:]]*<-"
+
+# Predefined functions.
+color #a8f "\<(append|cap|close|complex|copy|delete|imag|len|make|new|panic|print|println|real|recover)\>"
+
+# Control structures.
+color #a8f "\<(case|default|defer|else|for|go|if|range|select|switch)\>"
+
+# Control flow.
+color #a8f "\<(break|continue|fallthrough|goto|return)\>"
+
+# Declarations.
+color #a8f "\<(package|import)\>"
+
+# Literals.
+color #a8f "\<(true|false|nil|iota|_)\>"
+color #fc6 "\<([1-9][0-9]*|0[0-7]*|0[xX][[:xdigit:]]+)\>"
+color #fc6 "\<[0-9]+\.[0-9]*([eE][+-]?[0-9]+)?i?\>"
+color #fc6 "\<[0-9]+[eE][+-]?[0-9]+i?\>"
+color #fc6 "\B\.[0-9]+([eE][+-]?[0-9]+)?i?\>"
+color #fc6 "\<[0-9]+i\>"
+
+# Strings and characters; slightly fuzzy.
+color #4ea ""([^"\]|\\.)*"|'([^'\]|\\.)+'"
+color #4ea start=""([^"\]|\\.)*\\[[:blank:]]*$" end="^([^"\]|\\.)*""
+
+# Comments.
+color italic,#678 "//.*"
+color italic,#678 start="/\*" end="\*/"
+
+# Special comments.
+color #0ef "//[[:blank:]]*\+build[[:blank:]]+(([[:alnum:]_]+[[:blank:]]*)+,[[:blank:]]*)*[[:alnum:]_]+"
+
+# Trailing whitespace.
+color ,#253 "[[:space:]]+$"

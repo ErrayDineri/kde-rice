@@ -1,0 +1,47 @@
+## Syntax highlighting for Python.
+
+syntax python "\.py$"
+header "^#!.*python"
+magic "Python script"
+comment "#"
+
+# Alternative linter: pylint --exit-zero
+linter pyflakes
+
+# Function definitions.
+color #0ef "def [[:alnum:]_]+"
+# Keywords.
+color #a8f "\<(and|as|assert|async|await|break|case|class|continue)\>"
+color #a8f "\<(def|del|elif|else|except|finally|for|from)\>"
+color #a8f "\<(global|if|import|in|is|match|lambda|nonlocal|not|or)\>"
+color #a8f "\<(pass|raise|return|try|while|with|yield)\>"
+
+# These two are keywords in Python 2, but functions in Python 3,
+# so only color them when they are followed by whitespace, assuming
+# that print(x) is a function invocation and print (x) is a statement.
+color #a8f "\<(exec|print)([[:blank:]]|$)"
+
+# Special values.
+color #a8f "\<(False|None|True)\>"
+
+# Decorators.
+color #f8d "@[[:alpha:]_][[:alnum:]_.]*"
+
+# Mono-quoted strings.
+color #4ea "'([^'\]|\\.)*'|"([^"\]|\\.)*"|'''|""""
+color #4ea "'''|""""
+# Comments.
+color italic,#678 "(^|[[:blank:]])#.*"
+# Triple-quoted strings.
+color #4ea start="'''([^'),]|$)" end="(^|[^(\])'''"
+color #4ea start=""""([^"),]|$)" end="(^|[^(\])""""
+
+# Backslash escapes.
+color #f8d "\\($|[\'"abfnrtv]|[0-3]?[0-7]?[0-7]|x[[:xdigit:]]{2})"
+color #f8d "\\(N\{[[:alpha:]]+\}|u[[:xdigit:]]{4}|U[[:xdigit:]]{8})"
+
+# Reminders.
+color #a8f,#542 "\<(FIXME|TODO|XXX)\>"
+
+# Trailing whitespace.
+color ,#253 "[[:space:]]+$"

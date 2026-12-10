@@ -1,0 +1,63 @@
+## NeoGlass nano — editor look + the same shortcuts as your terminal.
+## Syntax colors: ~/projects/kde-rice/nano/syntax (rebuild with ~/projects/kde-rice/nano/build_neoglass_syntax.py)
+
+include "~/projects/kde-rice/nano/syntax/*.nanorc"
+
+## ---------- editor layout ----------
+set linenumbers          # gutter with line numbers, like cat/bat
+set indicator            # slim scrollbar on the right
+set constantshow         # always show line/column in the status bar
+set smarthome            # Home jumps to first non-blank, then column 0
+set autoindent
+set tabsize 4
+set afterends            # Ctrl+Right / Ctrl+Suppr stop at word ends (editor style)
+set zap                  # Backspace / Suppr erase the selection
+set historylog           # remember search history
+set positionlog          # reopen files where you left off
+set matchbrackets "(<[{)>]}"
+set multibuffer
+set nonewlines
+set quickblank
+
+## ---------- NeoGlass interface colors ----------
+set titlecolor     bold,#eef,#213
+set promptcolor    #eef,#213
+set statuscolor    bold,#0ef,#112
+set errorcolor     bold,#fff,#b24
+set spotlightcolor #000,#0ef
+set selectedcolor  #fff,#53b
+set numbercolor    #456
+set scrollercolor  #0ef
+set keycolor       bold,#0ef
+set functioncolor  #89a
+set minicolor      #eef,#213
+
+## ---------- shortcuts (match the terminal / modern editors) ----------
+## Ctrl+C copy · Ctrl+X cut · Ctrl+V paste · Ctrl+Z undo · Ctrl+Y redo
+## Ctrl+S save · Ctrl+Q quit · Ctrl+F find · Ctrl+G find next · Ctrl+R replace
+## (same set as nano --modernbindings, which can't be enabled from this file)
+bind ^Q exit          all
+bind ^S savefile      main
+bind ^O insert        main
+bind ^F whereis       all
+bind ^G findnext      all
+bind ^B findprevious  main
+bind ^R replace       main
+bind ^C copy          main
+bind ^X cut           main
+bind ^V paste         all
+bind ^Z undo          main
+bind ^Y redo          main
+bind ^A mark          main
+bind ^L gotoline      main
+bind ^P location      main
+bind ^E execute       main
+bind ^T complete      main
+bind ^W writeout      main
+
+## Shift+arrows select by character, Ctrl+Shift+arrows by word,
+## Shift+Home/End to line edges — built into nano.
+
+bind ^H   chopwordleft  main    # Ctrl+Backspace: delete previous word
+bind M-C  copy          main    # Ctrl+Shift+C (sent as Alt+C by the NeoGlass keytab): copy
+bind F1   help          main    # help moved off Ctrl+H

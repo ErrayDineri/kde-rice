@@ -1,0 +1,28 @@
+## Syntax highlighting for XML files.
+
+## Original author:  Josef Schugt
+
+syntax xml "\.([jrsx]html?|jnlp|mml|pom|rng|sgml?|svg|w[as]dl|wsdd|xjb|xml|xs(d|lt?)|xul)$"
+header "<\?xml.*version=.*\?>"
+magic "(XML|SGML) (sub)?document"
+comment "<!--|-->"
+
+# First the entire content of the tag (for the attributes):
+color #4ea start="<" end=">"
+
+# The angled brackets and the name of the tag:
+color #0ef "<[^> ]+|/?>"
+
+# The strings inside the tag:
+color #4ea ""[^"]*""
+
+# Prolog stuff:
+color #888 "<\?.+\?>|<!DOCTYPE[^>]+>|\]>"
+color #888 start="<!DOCTYPE[^>]*$" end="^[^<]*>"
+
+# Comments:
+color italic,#678 start="<!--" end="-->"
+
+# Entities (custom and predefined):
+color #f8d "&[^; ]+;"
+color #f58 "&(amp|apos|gt|lt|quot);"

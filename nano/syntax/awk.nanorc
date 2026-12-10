@@ -1,0 +1,41 @@
+## Syntax highlighting for AWK scripts.
+
+## Original author:  Donnie Berkholz
+
+syntax awk "\.awk$"
+header "^#!.*awk"
+magic "awk script"
+comment "#"
+
+# Records.
+color #f58 "\$[[:alnum:]_!@#$*?-]+"
+# Awk-set variables.
+color #a8f "\<(ARGC|ARGIND|ARGV|BINMODE|CONVFMT|ENVIRON|ERRNO|FIELDWIDTHS)\>"
+color #a8f "\<(FILENAME|FNR|FS|IGNORECASE|LINT|NF|NR|OFMT|OFS|ORS)\>"
+color #a8f "\<(PROCINFO|RS|RT|RSTART|RLENGTH|SUBSEP|TEXTDOMAIN)\>"
+# Function declarations and special patterns.
+color #a8f "\<(function|extension|BEGIN|END)\>"
+# Operators and brackets/braces/slashes/parentheses.
+color #4ea "[][!%&()*+/:;<=>?\^{|}~-]"
+# Flow control.
+color #a8f "\<(for|if|while|do|else|in|delete|exit)\>"
+color #a8f "\<(break|continue|return)\>"
+# I/O statements.
+color #a8f "\<(close|fflush|getline|next|nextfile|print|printf|system)\>"
+# Standard functions.
+color #a8f "\<(atan2|cos|exp|int|log|rand|sin|sqrt|srand)\>"
+color #a8f "\<(asort|asorti|gensub|gsub|index|length|match)\>"
+color #a8f "\<(split|sprintf|strtonum|sub|substr|tolower|toupper)\>"
+color #a8f "\<(mktime|strftime|systime)\>"
+color #a8f "\<(and|compl|lshift|or|rshift|xor)\>"
+color #a8f "\<(bindtextdomain|dcgettext|dcngettext)\>"
+
+# Strings.
+color #4ea ""([^"\]|\\.)*""
+# Escape sequences.
+color #f8d "\\([abfnrtv\/"]|[0-7]{1,3}|x[[:xdigit:]]{1,2}|u[[:xdigit:]]{1,8})"
+# Comments.
+color italic,#678 "(^|[[:blank:]])#.*"
+
+# Trailing whitespace.
+color ,#253 "[[:space:]]+$"

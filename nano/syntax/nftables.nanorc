@@ -1,0 +1,35 @@
+## Syntax highlighting for the packet-filtering rules of Netfilter.
+
+## Original author:  Arturo Borrero González
+## License:  GPL version 3 or newer
+
+syntax nftables "\.(nft|nftables)$"
+header "^#!.*(nft|nftables)"
+comment "#"
+
+# Objects and operations
+color #a8f "\<(chain|hook|policy|priority|ruleset|set|table|type|v?map)\>"
+color #a8f "\<(define|include)\>"
+color #a8f "\<(add|delete|flush|insert|remove|replace)\>"
+
+# Families
+color #a8f "\<(arp|bridge|inet|ingress|ip6?|netdev)\>"
+
+# Terminal statements
+color #a8f "\<(drop|reject)\>"
+color #a8f "\<(accept|continue|(d|s)nat|goto|jump|masquerade|return)\>"
+
+# Comments
+color italic,#678 "(^|[[:blank:]])#.*"
+
+# Trailing whitespace
+color ,#253 "[[:space:]]+$"
+
+# Strings
+color #4ea ""([^"\]|\\.)*"|'([^'\]|\\.)*'"
+
+# Syntactic symbols
+color #4ea "[][{}():;|`$<>!=&\]"
+
+# Basic variable names
+color #f58 "(\$|@)[[:alpha:]_-][[:alnum:]_.-]*"

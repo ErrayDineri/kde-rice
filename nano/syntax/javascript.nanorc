@@ -1,0 +1,27 @@
+## Syntax highlighting for Javascript.
+
+syntax javascript "\.m?js$"
+magic "JavaScript source"
+comment "//"
+
+# Declarational stuff.
+color #a8f "\<(async|class|const|extends|function|let|this|typeof|var|void)\>"
+# Flow control and special keywords.
+color #a8f "\<(do|while|if|else|switch|case|default|for|each|in|of|with)\>"
+color #a8f "\<(await|export|import|throw|try|catch|finally|new|delete)\>"
+# "Exit" points.
+color #a8f "\<(break|continue|return|yield)\>"
+
+# Octal/decimal and hexadecimal numbers.
+color #fc6 "\<([0-9]+|0x[[:xdigit:]]+)\>"
+# Special values.
+color #a8f "\<(true|false|null|undefined)\>"
+
+# Strings.
+color #4ea ""([^"\]|\\.)*"|'([^'\]|\\.)*'|`([^`\]|\\.)*`"
+# Comments.
+color italic,#678 "(^|[[:blank:]])//.*"
+color italic,#678 start="/\*" end="\*/"
+
+# Trailing whitespace.
+color ,#253 "[[:space:]]+$"

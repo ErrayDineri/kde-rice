@@ -1,0 +1,26 @@
+## Syntax highlighting for Makefiles.
+
+syntax makefile "(^|/)((GNU)?m|M)akefile[^/]*$|\.(make|mk)$"
+magic "makefile script"
+
+tabgives "	"
+comment "#"
+
+# Assignments.
+color #f58 " (:?:|\+|\?)?= "
+
+# Keywords.
+color #a8f "^(if|ifn?def|ifn?eq|else|endif|(-|s)?include)\>"
+color #a8f "^((override +)?(un)?define|endef|(un)?export|private|vpath)\>"
+
+# Variable expansions.
+color #cbf "\$+[{(][[:alnum:]_-]+[})]"
+
+# Targets.
+color #cbf "^[^	].*:"
+
+# Comments.
+color italic,#678 "(^|[[:blank:]]+)#.*"
+
+# Trailing whitespace.
+color ,#253 "[[:space:]]+$"

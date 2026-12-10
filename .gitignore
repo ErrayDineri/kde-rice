@@ -1,0 +1,14 @@
+# private: system/config backups (paths, disk UUIDs, stock configs)
+backups/
+boot/backup-*/
+# third-party source: cloned separately (see SETUP.md)
+src/
+# copyrighted wallpaper and the backgrounds generated from it
+assets/wallpapers/samurai-two-swords.jpg
+boot/background.png
+boot/grub/neoglass/background.png
+boot/sddm/neoglass/background.png
+# build output
+build/
+__pycache__/
+*.swp

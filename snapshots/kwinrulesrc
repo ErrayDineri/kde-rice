@@ -1,0 +1,26 @@
+[General]
+count=3
+rules=neoglass-kde,neoglass-browser
+
+[neoglass-browser]
+Description=NeoGlass: light frost on browser
+opacityactive=96
+opacityactiverule=2
+opacityinactive=94
+opacityinactiverule=2
+types=1
+wmclass=firefox
+wmclasscomplete=false
+wmclassmatch=3
+
+[neoglass-kde]
+Description=NeoGlass: frosted KDE apps
+opacityactive=100
+opacityactiverule=2
+opacityinactive=92
+opacityinactiverule=2
+types=1
+wmclass=org\\.kde\\.(dolphin|systemsettings|kate|kwrite|ark|okular|gwenview|discover|filelight|kcalc|kinfocenter|partitionmanager|plasma-systemmonitor)
+wmclasscomplete=false
+wmclassmatch=3
+

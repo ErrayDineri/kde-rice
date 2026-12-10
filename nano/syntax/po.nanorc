@@ -1,0 +1,39 @@
+## Syntax highlighting for PO files.
+
+## Original author:  Benno Schulenberg
+## License:  GPL version 3 or newer
+
+syntax po "\.pot?$"
+comment "#"
+
+# Comments.
+color #4ea "^#.*"
+color #fc6 "Copyright|\(C\)"
+# Header fields.
+color #f58 "^"X-Bugs:.*"$"
+color #a8f "\<(Project-Id-Version|Report-Msgid-Bugs-To|Last-Translator|Language(-Team)?|X-Bugs|X-Generator|Plural-Forms)\>"
+color #0ef "\<(POT-Creation-Date|PO-Revision-Date|MIME-Version|Content-Type|Content-Transfer-Encoding)\>"
+# Encodings and numbers.
+color #fc6 "\<(UTF|ISO|Windows|Mac|IBM)-[0-9]+"
+color #fc6 "\<((pre|rc)?[0-9]+|[0-9]bit)\>"
+# Main keywords.
+color #cbf "^(msgid|msgid_plural|msgstr)\>"
+# Flags.
+color #f58 " fuzzy(,|$)"
+color #fc6 " (no-)?([[:lower:]-]+|c\+\+)-format(,|$)"
+# Format specifiers.
+color #a8f "%([1-9]\$)?[#0 +'I-]?(\*([1-9]\$)?|[0-9]\.?|[0-9]?\.[0-9])?(hh|ll|[hlLjzt])?([diouxXbBeEfFgGaAcspnmr]|<PRI[diouxX](32|64)>)|%%"
+color #f8d "%\([[:alpha:]][[:alnum:]_]*\)([0-9]\.?|[0-9]?\.[0-9])?[#0 +-]?[diouxXbBeEfFgGcrs]"
+# Quotes and escaped characters.
+color #fc6 """
+color #0ef "\\([abcefnrtv"\]|x[[:xdigit:]]{2}|[0-7]{3})"
+# Context.
+color #89a "^msgctxt.*"
+# Reminders.
+color #fff,#542 "\<(FIXME|TODO|XXX)\>"
+# Obsolete strings.
+color #f58 "#~.*"
+# Stray control codes.
+color bold,#f8d,#522 "[[:cntrl:]]"
+# Tabs.
+color #4ea "[[:blank:]]"

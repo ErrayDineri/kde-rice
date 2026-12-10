@@ -1,0 +1,21 @@
+## Syntax highlighting for apt's sources.list.
+
+syntax sources.list "sources\.list(\.d/.*\.list)?(~|\.old|\.save)?$"
+comment "#"
+
+# Coloring the deb lines, working from tail to head.  First the
+# components -- well, everything, and thus also the components.
+color #a8f "^deb.*"
+# Distribution -- well, everything, except the components.
+color #f58 "^deb(-src)?\s+.*(mirror\+)?(ftp|https?|rsh|ssh|copy|file|in-toto|s3|spacewalk|tor):/\S+|cdrom:\[.+\]/)\s+\S+"
+# URIs.
+color #4ea "^deb(-src)?\s+.*(mirror\+)?(ftp|https?|rsh|ssh|copy|file|in-toto|s3|spacewalk|tor):/\S+"
+# CDroms.
+color #4ea "^deb(-src)?\s+.*cdrom:\[.+\]/"
+# Options.
+color #0ef "^deb(-src)?\s+\[.+\]\s+"
+# And finally the initial deb tag.
+color #fc6 "^deb(-src)?"
+
+# Comments.
+color italic,#678 "#.*"

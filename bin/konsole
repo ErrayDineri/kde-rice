@@ -1,0 +1,11 @@
+#!/bin/sh
+# NeoGlass: plain "konsole" (Ctrl+Alt+T, app menu) opens a new tab in the existing
+# window and brings it to the front, or opens a window if none is open.
+# Delete this file to restore normal behaviour.
+[ "$#" -ne 0 ] && exec /usr/bin/konsole "$@"
+/usr/bin/konsole --new-tab
+S="$HOME/projects/kde-rice/kwin-scripts/raise-konsole.js"
+id=$(qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript "$S" neoglass-raise-konsole 2>/dev/null)
+[ -n "$id" ] && qdbus6 org.kde.KWin "/Scripting/Script$id" org.kde.kwin.Script.run >/dev/null 2>&1
+qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript neoglass-raise-konsole >/dev/null 2>&1
+exit 0

@@ -1,0 +1,71 @@
+# NeoGlass GRUB theme — minimal, Samurai wallpaper colors, magenta selection
+title-text: ""
+desktop-image: "background.png"
+desktop-color: "#0e0e11"
+terminal-font: "Noto Sans Regular 17"
+terminal-left: "10%"
+terminal-top: "10%"
+terminal-width: "80%"
+terminal-height: "80%"
+terminal-border: "0"
+
++ label {
+    left = 12%
+    top = 26%
+    width = 40%
+    height = 24
+    text = "B O O T"
+    font = "Noto Sans Regular 17"
+    color = "#a49cb8"
+}
+
++ boot_menu {
+    left = 11%
+    top = 26%+36
+    width = 36%
+    height = 50%
+    item_font = "Noto Sans Regular 28"
+    selected_item_font = "Noto Sans Regular 28"
+    item_color = "#a49cb8"
+    selected_item_color = "#f2eef6"
+    selected_item_pixmap_style = "select_*.png"
+    icon_width = 0
+    icon_height = 0
+    item_icon_space = 0
+    item_height = 44
+    item_padding = 14
+    item_spacing = 20
+    scrollbar = false
+}
+
++ label {
+    id = "__timeout__"
+    left = 12%
+    top = 84%
+    width = 30%
+    height = 24
+    text = "Kubuntu in %d s"
+    font = "Noto Sans Regular 17"
+    color = "#a49cb8"
+}
+
++ progress_bar {
+    id = "__timeout__"
+    left = 12%
+    top = 84%+30
+    width = 14%
+    height = 4
+    bar_style = "bar_*.png"
+    highlight_style = "hl_*.png"
+}
+
++ label {
+    left = 0
+    top = 100%-44
+    width = 88%
+    height = 24
+    align = "right"
+    text = "up/down  select     enter  boot     e  edit     c  console"
+    font = "Noto Sans Regular 17"
+    color = "#7d7590"
+}

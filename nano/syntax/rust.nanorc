@@ -1,0 +1,38 @@
+## Syntax highlighting for Rust.
+
+## Copyright 2015 Luke Francl.
+## Licensed under GPL version 3 or newer.
+
+syntax rust "\.(rlib|rs)$"
+comment "//"
+
+# Function definitions
+color #0ef "fn [[:lower:][:digit:]_]+"
+
+# Reserved words
+color #a8f "\<(abstract|as|async|await|become|box|break|const|continue|crate|do|dyn|else|enum|extern|false|final|fn|for|if|impl|in|let|loop|macro|match|mod|move|mut|override|priv|pub|ref|return|self|static|struct|super|trait|true|try|type|typeof|unsafe|unsized|use|virtual|where|while|yield)\>"
+
+# Macros
+color #f58 "[[:lower:]_]+!"
+
+# Constants
+color #a8f "[[:upper:]][[:upper:][:digit:]_]+"
+
+# Traits/Enums/Structs/Types/...
+color #a8f "[[:upper:]][[:alnum:]]+"
+
+# Strings
+color #4ea ""([^"]|\\")*""
+color #4ea start=""([^"]|\\")*\\$" end="(^|.*[^\])""
+## Inaccurate, but it's not possible to balance the number of hashes.
+color #4ea start="r#+"" end=""#+"
+
+# Comments
+color italic,#678 "//.*"
+color italic,#678 start="/\*" end="\*/"
+
+# Attributes
+color italic,#678 start="#!\[" end="\]"
+
+# Some common markers
+color #0ef "XXX|TODO|FIXME|\?\?\?"

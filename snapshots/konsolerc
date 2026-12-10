@@ -1,0 +1,11 @@
+[Desktop Entry]
+DefaultProfile=MAIN.profile
+
+[KonsoleWindow]
+UseSingleInstance=true
+
+[MainWindow]
+State[$d]
+
+[Notification Messages]
+CloseAllEmptyTabs=true

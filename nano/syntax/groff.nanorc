@@ -1,0 +1,28 @@
+## Syntax highlighting for groff.
+
+## Original author:  Robert D. Goulding
+
+syntax groff "\.(me|mm|mom|ms|roff|tmac)$|/tmac\.[^/]+$"
+comment ".\""
+
+# The setting of a string or register
+color #0ef "^\.(ds|nr) [^[:space:]]*"
+# Single-character escapes
+color #f8d "\\."
+# The argument of \f or \s in the same color
+color #f8d "\\f(.|\(..)|\\s(\+|\-)?[0-9]"
+# References to registers
+color #f8d "\\(\\)?n(.|\(..)"
+color #0ef start="\\(\\)?n\[" end="]"
+# Requests
+color #4ea "^\.[[:blank:]]*[^[:space:]]*"
+# Comments
+color #fc6 "^\.\\".*"
+# References to strings
+color #f8d "\\(\\)?\*(.|\(..)"
+color #4ea start="\\(\\)?\*\[" end="]"
+# Special characters
+color #f8d "\\\(.."
+color #f58 start="\\\[" end="]"
+# Macro arguments
+color #f8d "\\\\\$[0-9]"

@@ -1,0 +1,31 @@
+## Syntax highlighting for Texinfo files.
+
+## Original author:  Benno Schulenberg
+## License:  GPL version 3 or newer
+
+syntax texinfo "\.texi$"
+header "^\\input texinfo"
+magic "Texinfo source"
+comment "@c "
+
+# How the manual gets listed in the directory node.
+color #a8f start="^@direntry" end="^@end direntry"
+
+# Command arguments, trailing and enclosed.
+color #0ef "^@[[:lower:]]+[[:space:]]+.*"
+color #f8d "@([[:lower:]]+|,|H|U)\{([^}]|@\}|@[[:lower:]]+\{[^}]*\})*\}"
+# Commands themselves.
+color #fc6 "^@[[:lower:]]+([[:space:]]|$)|@([[:lower:]]+|,|H|U|AA|AE|DH|L|OE?|(La)?TeX|TH)\{|\}"
+color #f8d "@[!"'&*./:=?@\^`{}~-]"
+
+# Special separator for headings and footings.
+color #f8d "@\|"
+
+# Menu items.
+color #f58 "^\*[[:space:]]+.*::.*"
+
+# Comments.
+color #f8d "@c(omment)?[[:space:]]+.*"
+
+# Trailing whitespace.
+color ,#253 "[[:space:]]+$"

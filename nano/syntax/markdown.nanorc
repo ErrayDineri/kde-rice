@@ -1,0 +1,40 @@
+## Syntax highlighting for Markdown files.
+
+## Original authors:  Ryan Westlund and Benno Schulenberg
+## License:  GPL version 3 or newer
+
+syntax markdown "\.md$"
+comment "<!--|-->"
+
+# Quoted:
+color #a8f "^[ 	]*>.*"
+
+# List-item markers:
+color #a8f "^(    |	)* ? ? ?(\*|\+|-|[0-9]+\.)( +|	)"
+
+# Emphasis and strong:
+color #4ea "\*[^* 	][^*]*\*|_[^_ 	][^_]*_"
+color #4ea "\*\*[^*]+\*\*|__[^_]+__"
+
+# Strikethrough:
+color #f58 "~~[^~]+~~"
+
+# Line breaks:
+color ,#326 "  $"
+
+# URLs and links:
+color #cbf "\[[^]]+\]\([^)]+\)"
+color #a8f "!?\[[^]]+\]"
+
+# Code snippet, indented code, and fenced code:
+color #0ef "`[^`]+`"
+color #0ef "^(    |	)+ *([^*+0-9> 	-]|[*+-]\S|[0-9][^.]).*"
+color #0ef start="```" end="```$"
+
+# Headings and the underlining of headings:
+color #fc6 "^#.*"
+color #fc6 "^(=+|-+)$"
+
+# HTML tags and comments:
+color #0ef "<[^>]+>"
+color #0ef start="<!--" end="-->"

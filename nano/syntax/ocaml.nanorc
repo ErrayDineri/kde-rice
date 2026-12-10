@@ -1,0 +1,30 @@
+## Syntax highlighting for OCaml.
+
+syntax ocaml "\.mli?$"
+magic "OCaml"
+comment "(*|*)"
+
+# Uid:
+color #f58 "\<[[:upper:]][[:lower:][:digit:]_]{2,}\>"
+# Declarations:
+color #a8f "\<(let|val|method|in|and|rec|private|virtual|constraint)\>"
+# Structure items:
+color #a8f "\<(type|open|class|module|exception|external)\>"
+# Patterns:
+color #a8f "\<(fun|function|functor|match|try|with)\>"
+# Pattern modifiers:
+color #a8f "\<(as|when|of)\>"
+# Conditions:
+color #a8f "\<(if|then|else)\>"
+# Blocks:
+color #a8f "\<(begin|end|object|struct|sig|for|while|do|done|to|downto)\>"
+# Constants:
+color #a8f "\<(true|false)\>"
+# Modules/classes:
+color #a8f "\<(include|inherit|initializer)\>"
+# Expression modifiers:
+color #a8f "\<(new|ref|mutable|lazy|assert|raise)\>"
+# Comments:
+color italic,#678 start="\(\*" end="\*\)"
+# Strings:
+color #4ea ""[^"\]*""

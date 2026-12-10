@@ -1,0 +1,25 @@
+## Syntax highlighting for assembler.
+
+## Original author:  Mike Frysinger
+## License:  GPL version 3 or newer
+
+syntax asm "\.(S|s|asm)$"
+magic "assembler source"
+comment "//"
+
+color #f58 "\<[[:alpha:]_]{2,}\>"
+color #4ea "\.(data|subsection|text)\>"
+color #4ea "\.(align|file|globl|global|hidden|section|size|type|weak)\>"
+color #fc6 "\.(ascii|asciz|byte|double|float|hword|int|long|short|single|struct|word)\>"
+color #f58 "^[[:blank:]]*[[:alnum:]_.]*:"
+color #0ef "^[[:blank:]]*#[[:blank:]]*(define|undef|include|ifn?def|endif|elif|else|if|warning|error)\>"
+
+# Strings and names of included files.
+color #4ea ""([^"\]|\\.)*"|<[^= 	]*>"
+
+# Comments.
+color italic,#678 "//.*"
+color italic,#678 start="/\*" end="\*/"
+
+# Trailing whitespace.
+color ,#253 "[[:space:]]+$"

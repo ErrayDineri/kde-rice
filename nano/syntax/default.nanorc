@@ -1,0 +1,33 @@
+## This is an example of a default syntax.  The default syntax is used for
+## files that do not match any other syntax.
+
+syntax default
+comment "#"
+
+# Spaces in front of tabs.
+color ,#522 " +	+"
+
+# Nano's release motto, then name plus version.
+color italic,#4ea "\<[Nn]ano [1-8]\.[0-9][-.[:alnum:]]* "[^"]+""
+color #f58 "\<(GNU )?[Nn]ano [1-8]\.[0-9][-.[:alnum:]]*\>"
+
+# Dates
+color #fd9 "\<[12][0-9]{3}\.(0[1-9]|1[012])\.(0[1-9]|[12][0-9]|3[01])\>"
+
+# Email addresses.
+color #a8f "<[[:alnum:].%_+-]+@[[:alnum:].-]+\.[[:alpha:]]{2,}>"
+
+# URLs.
+color #cbf "\<https?://\S+\.\S+[^])>[:space:],.]"
+
+# Bracketed captions in certain config files.
+color #4ea "^\[[^][]+\]$"
+
+# Comments.
+color #0ef "^[[:blank:]]*#.*"
+
+# Make hard (non-breaking) spaces noticeable.
+color ,#326 " "
+
+# Control codes.
+color #fc6 "[[:cntrl:]]"

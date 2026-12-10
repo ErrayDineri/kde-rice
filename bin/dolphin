@@ -1,0 +1,21 @@
+#!/bin/sh
+# NeoGlass: plain "dolphin" (Win+E, app menu) opens a new tab in the
+# Dolphin window that's already open and brings it to the front, or opens a window if
+# none is open. "dolphin <folder>" and any flags behave normally.
+# Delete this file to restore normal behaviour.
+[ "$#" -ne 0 ] && exec /usr/bin/dolphin "$@"
+
+svc=$(qdbus6 2>/dev/null | grep -m1 '^ *org\.kde\.dolphin-[0-9]*$' | tr -d ' ')
+[ -z "$svc" ] && exec /usr/bin/dolphin
+
+win=$(qdbus6 "$svc" 2>/dev/null | grep -m1 '^/dolphin/Dolphin_[0-9]*$')
+[ -z "$win" ] && exec /usr/bin/dolphin
+# Dolphin's own "New Tab" action (same as Ctrl+T inside Dolphin)
+qdbus6 "$svc" "$win/actions/new_tab" org.qtproject.Qt.QAction.trigger >/dev/null 2>&1 \
+    || exec /usr/bin/dolphin
+
+S="$HOME/projects/kde-rice/kwin-scripts/raise-dolphin.js"
+id=$(qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript "$S" neoglass-raise-dolphin 2>/dev/null)
+[ -n "$id" ] && qdbus6 org.kde.KWin "/Scripting/Script$id" org.kde.kwin.Script.run >/dev/null 2>&1
+qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript neoglass-raise-dolphin >/dev/null 2>&1
+exit 0
