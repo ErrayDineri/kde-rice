@@ -12,3 +12,10 @@ boot/sddm/neoglass/background.png
 build/
 __pycache__/
 *.swp
+
+# demo venv used for screenshots
+docs/demo/.venv/
+
+# research notes from setting up the rice (describe this machine): local only
+reports/
+research_notes/
