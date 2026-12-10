@@ -1,11 +1,34 @@
-# kde-rice
+<p align="center"><img src="docs/banner.png" alt="NeoGlass" width="100%"></p>
 
-Everything behind this Kubuntu (KDE Plasma 6, Wayland) customization: the Samurai / NeoGlass look,
-terminal tweaks, and boot + login screens. Files here are the source of truth; the places KDE and
-other tools read from are symlinks back into this folder.
+<p align="center">
+  <img src="https://img.shields.io/badge/KDE_Plasma-6.6-e0468a?style=flat-square&labelColor=10141f&logo=kde&logoColor=e2f0fa">
+  <img src="https://img.shields.io/badge/Wayland-ready-5cc8e0?style=flat-square&labelColor=10141f">
+  <img src="https://img.shields.io/badge/Kubuntu-26.04-a78bfa?style=flat-square&labelColor=10141f&logo=kubuntu&logoColor=e2f0fa">
+  <img src="https://img.shields.io/badge/license-MIT-40e6aa?style=flat-square&labelColor=10141f">
+</p>
 
-**Fresh install?** Follow [SETUP.md](SETUP.md) (`setup.sh` does all the user-level parts).
-**Claude / rules for changes:** [CLAUDE.md](CLAUDE.md).
+A frosted-glass, magenta-on-navy rice for **Kubuntu / KDE Plasma 6 on Wayland**: color scheme, Kvantum app
+style, glass blur, pink icons, a themed terminal (zsh, nano, bat, glow), and matching GRUB, Plymouth and
+SDDM screens. Everything is reproducible from this repo with one script.
+
+## A peek
+
+<p align="center"><img src="docs/screenshots/terminal.png" alt="Konsole: glow-rendered Markdown and bat-highlighted code" width="90%"></p>
+<p align="center"><sub><b>Terminal</b> · two-line prompt, <code>cat</code> renders Markdown with glow and code with bat, all in the NeoGlass palette</sub></p>
+
+<p align="center"><img src="docs/screenshots/files.png" alt="Dolphin with the Samurai Kvantum theme" width="90%"></p>
+<p align="center"><sub><b>Dolphin</b> · translucent navy gradient, magenta selection, pink Papirus folders, glass blur behind</sub></p>
+
+<p align="center"><img src="docs/palette.png" alt="palette" width="90%"></p>
+
+## Install
+
+Follow **[SETUP.md](SETUP.md)**: packages, then `bash setup.sh` for everything user-level, then the
+optional blur effect and boot/login screens. Bring your own wallpaper (the one I use isn't mine to share).
+
+## What's inside
+
+Rules and gotchas for changing it (also read by Claude Code): [CLAUDE.md](CLAUDE.md).
 
 | Folder | What | Live location (symlink unless noted) |
 |---|---|---|
@@ -15,6 +38,7 @@ other tools read from are symlinks back into this folder.
 | `nano/` | `nanorc` (modern shortcuts, editor layout) + recolored syntax files and their generator | `~/.nanorc` |
 | `bat/` | bat config + NeoGlass theme (`cat` = bat with editor colors) | `~/.config/bat/config`, `~/.config/bat/themes/NeoGlass.tmTheme` |
 | `glow/` | `neoglass.json` Markdown style: `cat README.md` / `*.md` renders with glow (`rcat` = plain cat) | read directly from here by the `cat` function in `shell/neoglass-keys.zsh` |
+| `docs/` | banner, palette, screenshots (and `demo/` files used for them) | — |
 | `snapshots/` | copies of the app-managed configs below + `snapshot.sh` to refresh them | restored by `setup.sh` |
 | `themes/` | `Samurai.colors` (KDE color scheme), `kvantum/Samurai` (Kvantum theme, magenta selections, blue-violet gradient windows) | `~/.local/share/color-schemes/`, `~/.config/Kvantum/Samurai` |
 | `assets/` | wallpaper (`samurai-two-swords.jpg`), account picture (`avatar-R-round.png`), NeoGlass splash source | wallpaper: `~/.local/share/wallpapers/Samurai/`; avatar copied to `~/.face` |
@@ -55,3 +79,8 @@ Login screen broken? Ctrl+Alt+F3, log in, then
 Built on: [WhiteSur](https://github.com/vinceliuice/WhiteSur-kde) Plasma theme, [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) icons,
 KDE Breeze (logout screen), [Kvantum](https://github.com/tsujan/Kvantum), [kwin-effects-glass](https://github.com/4v3ngR/kwin-effects-glass),
 [glow](https://github.com/charmbracelet/glow), [bat](https://github.com/sharkdp/bat). Their files keep their original licenses.
+
+## License
+
+My own files are [MIT](LICENSE): use, change and share them freely. Third-party themes and icons
+included in `snapshots/` keep their own licenses (listed in `LICENSE`).
